@@ -1,0 +1,55 @@
+{
+  "heuristic": {
+    "games": 4000,
+    "finished": 4000,
+    "violations": [],
+    "rounds_mean": 10.34,
+    "rounds_median": 10.0,
+    "rounds_stdev": 3.29,
+    "rounds_min": 3,
+    "rounds_max": 20,
+    "rounds_hist": {
+      "3": 42,
+      "4": 77,
+      "5": 157,
+      "6": 243,
+      "7": 297,
+      "8": 402,
+      "9": 452,
+      "10": 430,
+      "11": 441,
+      "12": 430,
+      "13": 334,
+      "14": 257,
+      "15": 184,
+      "16": 122,
+      "17": 71,
+      "18": 31,
+      "19": 26,
+      "20": 4
+    },
+    "seat_wins": [
+      1044,
+      989,
+      950,
+      1017
+    ],
+    "seat_chi2": 4.846,
+    "seat_significant": false,
+    "win_type": {
+      "push": 2884,
+      "battle": 1116
+    },
+    "melds_per_game": 1.73,
+    "meld_cards_per_game": 7.01,
+    "games_with_meld": 0.9363,
+    "reversals_per_game": 1.45,
+    "games_with_reversal": 0.8678,
+    "pushes_per_game": 10.05,
+    "push_at_leader_rate": 1.0,
+    "mean_spread": 3.11,
+    "lead_changes": 6.93,
+    "max_hand": 8,
+    "deck_reshuffles": 0.89
+  }
+}

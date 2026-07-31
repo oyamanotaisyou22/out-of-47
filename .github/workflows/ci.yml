@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  js-engine:
+    name: JSエンジン検証(不変条件・技量ラダー)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node test/sim.test.js --games 500 --seed 7
+
+  python-sim:
+    name: Pythonシミュレーター検証
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: v4テスト
+        run: python3 -m unittest discover -s sim/tests
+      - name: v5テスト
+        run: python3 -m unittest test_v5
+        working-directory: sim/v5

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10162b">
+<title>OUT of 47 — 都道府県カードバトル</title>
+<meta name="description" content="統計×トリックテイキング。全国順位で勝負して、手札を押し付け合う4人対戦カードゲーム。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗾</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ タイトル ============ -->
+  <section id="scr-title" class="screen">
+    <div class="title-inner">
+      <p class="title-eyebrow">都道府県カードバトル</p>
+      <h1 class="title-logo">OUT<span class="of"> of </span>47</h1>
+      <p class="title-tag">「え、その県が1位なの!?」<br>全国順位で勝負して、手札を押し付け合え。</p>
+
+      <div class="title-rules">
+        <div class="trule"><span class="tr-ico">🃏</span><span>お題の<b>全国順位</b>が一番良いカードを出した人が勝ち</span></div>
+        <div class="trule"><span class="tr-ico">👉</span><span>勝った人は手札1枚を<b>好きな相手に押し付ける</b>(−2枚)</span></div>
+        <div class="trule"><span class="tr-ico">🀄</span><span>同じ地方ブロック<b>4枚でメルド</b> → まとめて捨てられる(−3枚)</span></div>
+        <div class="trule"><span class="tr-ico">⚡</span><span><b>北海道・沖縄</b>を出すとそのラウンドは<b>最下位が勝つ</b></span></div>
+        <div class="trule goal"><span class="tr-ico">🏆</span><span>手札を先に<b>0枚</b>にしたら勝ち!</span></div>
+      </div>
+
+      <div class="diff-select" role="radiogroup" aria-label="難易度">
+        <p class="diff-label">CPUの強さ</p>
+        <div class="diff-row" id="diff-row"></div>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-big">ゲームスタート</button>
+      <button id="btn-rules" class="btn btn-ghost">くわしいルール</button>
+      <p class="title-note" id="data-note"></p>
+    </div>
+  </section>
+
+  <!-- ============ ゲーム ============ -->
+  <section id="scr-game" class="screen hidden">
+    <header id="hud">
+      <span class="hud-item" id="hud-round">R1</span>
+      <span class="hud-item" id="hud-deck">🂠 19</span>
+      <span class="hud-item hud-rev hidden" id="hud-rev">⚡反転中</span>
+      <span class="hud-spacer"></span>
+      <button class="hud-btn" id="btn-rules2" aria-label="ルール">?</button>
+    </header>
+
+    <div id="opponents"></div>
+
+    <div id="topic-area">
+      <div id="topic-now" class="topic-card"></div>
+      <div id="topic-next"></div>
+    </div>
+
+    <div id="table-area">
+      <div id="table-slots"></div>
+      <div id="banner-layer"></div>
+    </div>
+
+    <div id="hand-wrap">
+      <div id="hand"></div>
+      <div id="action-bar">
+        <button id="btn-meld" class="btn btn-meld hidden">メルド</button>
+        <button id="btn-play" class="btn btn-primary" disabled>カードを選ぼう</button>
+      </div>
+      <p id="hint-bar"></p>
+    </div>
+  </section>
+
+  <!-- ============ 結果 ============ -->
+  <section id="scr-result" class="screen hidden">
+    <div class="result-inner" id="result-inner"></div>
+  </section>
+
+  <!-- ============ オーバーレイ ============ -->
+  <div id="overlay" class="hidden" role="dialog" aria-modal="true">
+    <div id="overlay-content"></div>
+  </div>
+
+  <div id="fx-layer"></div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

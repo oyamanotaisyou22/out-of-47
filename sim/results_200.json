@@ -1,0 +1,210 @@
+{
+  "seed": 20260727,
+  "games_per_ai": 100,
+  "summaries": {
+    "base/heuristic": {
+      "games": 100,
+      "finished": 100,
+      "unfinished": 0,
+      "rounds": {
+        "mean": 13.75,
+        "median": 14.0,
+        "stdev": 2.79,
+        "min": 1,
+        "max": 17,
+        "histogram": {
+          "1-10": 6,
+          "11-20": 94
+        }
+      },
+      "seat_wins": [
+        30,
+        21,
+        30,
+        19
+      ],
+      "seat_win_rate": [
+        0.3,
+        0.21,
+        0.3,
+        0.19
+      ],
+      "seat_chi2": 4.08,
+      "seat_chi2_significant": false,
+      "five_meld_games": 2,
+      "five_meld_rate": 0.02,
+      "five_meld_rounds": [
+        1,
+        1
+      ],
+      "five_meld_from_deal": 2,
+      "meld3_per_game": 2.63,
+      "meld4_per_game": 0.21,
+      "games_with_meld4": 19,
+      "meld4_game_rate": 0.19,
+      "revolution_toggles": {
+        "mean": 0.21,
+        "distribution": {
+          "0": 81,
+          "1": 17,
+          "2": 2
+        },
+        "ended_in_revolution": 17
+      },
+      "full_hand_window": {
+        "last_round_mean": 6.42,
+        "last_round_dist": {
+          "1": 2,
+          "4": 26,
+          "5": 11,
+          "6": 16,
+          "7": 12,
+          "8": 15,
+          "9": 7,
+          "10": 5,
+          "11": 5,
+          "13": 1
+        },
+        "dead_rounds_mean": 7.33
+      },
+      "chooser_edge": {
+        "battles": 1283,
+        "wins": 922,
+        "expected": 354.8,
+        "win_rate": 0.7186,
+        "expected_rate": 0.2765
+      },
+      "passes_per_game": 2.03,
+      "battles_per_game": 13.73,
+      "solo_wins_per_game": 0.04,
+      "all_pass_rounds_per_game": 0.0,
+      "deck_reshuffles_per_game": 0.97,
+      "emergency_reshuffles_total": 0,
+      "final_hands_mean": [
+        1.47,
+        1.53,
+        1.46,
+        1.71
+      ],
+      "block_bias": {
+        "max_same_block_melds_mean": 1.07,
+        "max_same_block_melds_max": 2,
+        "max_block_in_hand_dist": {
+          "0": 2,
+          "2": 1,
+          "3": 83,
+          "4": 14
+        },
+        "max_block_in_hand_mean": 3.07,
+        "block5_rate": 0.0,
+        "block4plus_rate": 0.14,
+        "same_block_pick_rate": 0.3111,
+        "pick_uptake_rate": 0.6289
+      },
+      "violations": [],
+      "violation_count": 0
+    },
+    "base/random": {
+      "games": 100,
+      "finished": 100,
+      "unfinished": 0,
+      "rounds": {
+        "mean": 11.31,
+        "median": 11.0,
+        "stdev": 2.9,
+        "min": 1,
+        "max": 17,
+        "histogram": {
+          "1-10": 34,
+          "11-20": 66
+        }
+      },
+      "seat_wins": [
+        16,
+        32,
+        24,
+        28
+      ],
+      "seat_win_rate": [
+        0.16,
+        0.32,
+        0.24,
+        0.28
+      ],
+      "seat_chi2": 5.6,
+      "seat_chi2_significant": false,
+      "five_meld_games": 2,
+      "five_meld_rate": 0.02,
+      "five_meld_rounds": [
+        1,
+        1
+      ],
+      "five_meld_from_deal": 2,
+      "meld3_per_game": 2.64,
+      "meld4_per_game": 0.17,
+      "games_with_meld4": 17,
+      "meld4_game_rate": 0.17,
+      "revolution_toggles": {
+        "mean": 0.17,
+        "distribution": {
+          "0": 83,
+          "1": 17
+        },
+        "ended_in_revolution": 17
+      },
+      "full_hand_window": {
+        "last_round_mean": 7.27,
+        "last_round_dist": {
+          "1": 2,
+          "4": 10,
+          "5": 10,
+          "6": 17,
+          "7": 19,
+          "8": 10,
+          "9": 16,
+          "10": 7,
+          "11": 5,
+          "12": 1,
+          "13": 3
+        },
+        "dead_rounds_mean": 4.04
+      },
+      "chooser_edge": {
+        "battles": 867,
+        "wins": 270,
+        "expected": 277.2,
+        "win_rate": 0.3114,
+        "expected_rate": 0.3198
+      },
+      "passes_per_game": 7.45,
+      "battles_per_game": 11.27,
+      "solo_wins_per_game": 0.38,
+      "all_pass_rounds_per_game": 0.0,
+      "deck_reshuffles_per_game": 0.73,
+      "emergency_reshuffles_total": 0,
+      "final_hands_mean": [
+        2.58,
+        2.0,
+        1.97,
+        2.08
+      ],
+      "block_bias": {
+        "max_same_block_melds_mean": 1.12,
+        "max_same_block_melds_max": 2,
+        "max_block_in_hand_dist": {
+          "0": 2,
+          "2": 4,
+          "3": 73,
+          "4": 21
+        },
+        "max_block_in_hand_mean": 3.11,
+        "block5_rate": 0.0,
+        "block4plus_rate": 0.21,
+        "same_block_pick_rate": 0.1548,
+        "pick_uptake_rate": 0.3814
+      },
+      "violations": [],
+      "violation_count": 0
+    }
+  }
+}

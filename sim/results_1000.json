@@ -1,0 +1,227 @@
+{
+  "seed": 700000,
+  "games_per_ai": 1000,
+  "summaries": {
+    "base/heuristic": {
+      "games": 1000,
+      "finished": 1000,
+      "unfinished": 0,
+      "rounds": {
+        "mean": 13.98,
+        "median": 14.0,
+        "stdev": 2.47,
+        "min": 1,
+        "max": 17,
+        "histogram": {
+          "1-10": 72,
+          "11-20": 928
+        }
+      },
+      "seat_wins": [
+        254,
+        220,
+        256,
+        270
+      ],
+      "seat_win_rate": [
+        0.254,
+        0.22,
+        0.256,
+        0.27
+      ],
+      "seat_chi2": 5.408,
+      "seat_chi2_significant": false,
+      "five_meld_games": 11,
+      "five_meld_rate": 0.011,
+      "five_meld_rounds": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "five_meld_from_deal": 5,
+      "meld3_per_game": 2.69,
+      "meld4_per_game": 0.18,
+      "games_with_meld4": 162,
+      "meld4_game_rate": 0.162,
+      "revolution_toggles": {
+        "mean": 0.18,
+        "distribution": {
+          "0": 838,
+          "1": 144,
+          "2": 18
+        },
+        "ended_in_revolution": 144
+      },
+      "full_hand_window": {
+        "last_round_mean": 6.28,
+        "last_round_dist": {
+          "1": 5,
+          "2": 5,
+          "3": 1,
+          "4": 199,
+          "5": 205,
+          "6": 179,
+          "7": 151,
+          "8": 119,
+          "9": 55,
+          "10": 41,
+          "11": 27,
+          "12": 10,
+          "13": 3
+        },
+        "dead_rounds_mean": 7.7
+      },
+      "chooser_edge": {
+        "battles": 13210,
+        "wins": 9455,
+        "expected": 3689.6,
+        "win_rate": 0.7157,
+        "expected_rate": 0.2793
+      },
+      "passes_per_game": 2.23,
+      "battles_per_game": 13.96,
+      "solo_wins_per_game": 0.04,
+      "all_pass_rounds_per_game": 0.0,
+      "deck_reshuffles_per_game": 0.97,
+      "emergency_reshuffles_total": 0,
+      "final_hands_mean": [
+        1.45,
+        1.5,
+        1.48,
+        1.55
+      ],
+      "block_bias": {
+        "max_same_block_melds_mean": 1.05,
+        "max_same_block_melds_max": 3,
+        "max_block_in_hand_dist": {
+          "0": 5,
+          "2": 20,
+          "3": 817,
+          "4": 152,
+          "5": 6
+        },
+        "max_block_in_hand_mean": 3.13,
+        "block5_rate": 0.006,
+        "block4plus_rate": 0.158,
+        "same_block_pick_rate": 0.3131,
+        "pick_uptake_rate": 0.629
+      },
+      "violations": [],
+      "violation_count": 0
+    },
+    "base/random": {
+      "games": 1000,
+      "finished": 1000,
+      "unfinished": 0,
+      "rounds": {
+        "mean": 11.52,
+        "median": 12.0,
+        "stdev": 2.55,
+        "min": 1,
+        "max": 17,
+        "histogram": {
+          "1-10": 351,
+          "11-20": 649
+        }
+      },
+      "seat_wins": [
+        248,
+        232,
+        259,
+        261
+      ],
+      "seat_win_rate": [
+        0.248,
+        0.232,
+        0.259,
+        0.261
+      ],
+      "seat_chi2": 2.12,
+      "seat_chi2_significant": false,
+      "five_meld_games": 1,
+      "five_meld_rate": 0.001,
+      "five_meld_rounds": [
+        1
+      ],
+      "five_meld_from_deal": 1,
+      "meld3_per_game": 2.52,
+      "meld4_per_game": 0.21,
+      "games_with_meld4": 181,
+      "meld4_game_rate": 0.181,
+      "revolution_toggles": {
+        "mean": 0.21,
+        "distribution": {
+          "0": 819,
+          "1": 160,
+          "2": 16,
+          "3": 4,
+          "4": 1
+        },
+        "ended_in_revolution": 164
+      },
+      "full_hand_window": {
+        "last_round_mean": 7.39,
+        "last_round_dist": {
+          "1": 1,
+          "4": 87,
+          "5": 127,
+          "6": 163,
+          "7": 151,
+          "8": 175,
+          "9": 121,
+          "10": 94,
+          "11": 42,
+          "12": 27,
+          "13": 8,
+          "14": 4
+        },
+        "dead_rounds_mean": 4.12
+      },
+      "chooser_edge": {
+        "battles": 9027,
+        "wins": 2864,
+        "expected": 2893.9,
+        "win_rate": 0.3173,
+        "expected_rate": 0.3206
+      },
+      "passes_per_game": 7.33,
+      "battles_per_game": 11.48,
+      "solo_wins_per_game": 0.42,
+      "all_pass_rounds_per_game": 0.003,
+      "deck_reshuffles_per_game": 0.76,
+      "emergency_reshuffles_total": 0,
+      "final_hands_mean": [
+        2.11,
+        2.15,
+        2.13,
+        2.12
+      ],
+      "block_bias": {
+        "max_same_block_melds_mean": 1.06,
+        "max_same_block_melds_max": 3,
+        "max_block_in_hand_dist": {
+          "0": 1,
+          "2": 36,
+          "3": 778,
+          "4": 182,
+          "5": 3
+        },
+        "max_block_in_hand_mean": 3.15,
+        "block5_rate": 0.003,
+        "block4plus_rate": 0.185,
+        "same_block_pick_rate": 0.1979,
+        "pick_uptake_rate": 0.3702
+      },
+      "violations": [],
+      "violation_count": 0
+    }
+  }
+}
