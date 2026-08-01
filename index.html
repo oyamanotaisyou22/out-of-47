@@ -43,8 +43,11 @@
     <header id="hud">
       <span class="hud-item" id="hud-round">R1</span>
       <span class="hud-item" id="hud-deck">🂠 19</span>
+      <button class="hud-item hud-discard" id="btn-discard" aria-label="捨て札を見る">🗂 0</button>
       <span class="hud-item hud-rev hidden" id="hud-rev">⚡反転中</span>
       <span class="hud-spacer"></span>
+      <button class="hud-btn" id="btn-bgm" aria-label="BGM切替">🎵</button>
+      <button class="hud-btn" id="btn-sfx" aria-label="効果音切替">🔊</button>
       <button class="hud-btn" id="btn-rules2" aria-label="ルール">?</button>
     </header>
 
@@ -64,6 +67,7 @@
       <div id="hand"></div>
       <div id="action-bar">
         <button id="btn-meld" class="btn btn-meld hidden">メルド</button>
+        <button id="btn-lone" class="btn btn-lone hidden">⚡反転</button>
         <button id="btn-play" class="btn btn-primary" disabled>カードを選ぼう</button>
       </div>
       <p id="hint-bar"></p>
@@ -86,6 +90,7 @@
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/ai.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

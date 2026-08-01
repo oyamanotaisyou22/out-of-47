@@ -1,12 +1,14 @@
 /* =========================================================================
- * OUT of 47 — ゲームエンジン(v5ルール)
+ * OUT of 47 — ゲームエンジン(v6ルール)
  *
- * sim/v5/game_v5.py の忠実移植。ラウンドの処理順・カード移動順を変えないこと。
- *   1. 全員が同時に行動(カード1枚 or 同ブロック4枚以上のメルド)
- *   2. メルドを座席順に処理(N枚捨てて山から1枚 = 実質-(N-1))
- *   3. 一匹狼が出ていれば判定反転。出した本人は勝負に参加せず-1
- *   4. 順位勝負: 1位は-2(出した1枚+押し付け1枚)、他は±0(補充)
- *   5. 手札0枚で勝利
+ * v5(sim/v5/game_v5.py)からのプレイテスト反映:
+ *   ・一匹狼(北海道・沖縄)は選択制——
+ *     「ふつうに出す」= 通常カードとして順位勝負に参加
+ *     「反転で出す」= 一匹狼を捨てて(-1)判定反転をトグルし、
+ *       さらに通常カード1枚を同時に勝負へ出せる
+ *   ・判定反転は次に反転が出るまで継続(グローバル状態)
+ *   ・順位勝負の1位が同率なら引き分け=無効試合。出したカードは手札へ差し戻し
+ *   ・相手の手札は枚数のみ公開。捨て札は誰が何を捨てたかログで公開
  *
  * 不変条件(毎フェーズ検証): 山札+捨て札+全手札 = 47枚 / 手札は0枚以上
  * ========================================================================= */
@@ -68,6 +70,10 @@
     return reversed_ ? (rank - 1) / 46 : (47 - rank) / 46;
   }
 
+  // 通常カード(一匹狼以外)
+  const normalCards = (hand) => hand.filter((c) => BLOCK_OF[c] !== "L");
+  const loneCards = (hand) => hand.filter((c) => BLOCK_OF[c] === "L");
+
   class Game {
     constructor({ seed = Date.now() >>> 0, cfg = CONFIG } = {}) {
       this.cfg = cfg;
@@ -81,6 +87,8 @@
       }
       this.deck = deck;               // 19枚
       this.discard = [];
+      this.discardLog = [];           // {round, seat, card, via} 公開情報(推測の材料)
+      this.reversed = false;          // ⚡判定反転(次の反転まで継続)
 
       // お題キュー(尽きたら使用済みを再シャッフル)
       this.topicQueue = this.rng.shuffle([...TOPICS]);
@@ -92,7 +100,7 @@
       this.pendingPush = null;        // {seat} 押し付け待ち
 
       this.record = {
-        melds: 0, meldCards: 0, reversals: 0, battles: 0,
+        melds: 0, meldCards: 0, reversals: 0, battles: 0, voids: 0,
         pushesGiven: [0, 0, 0, 0], pushesTaken: [0, 0, 0, 0],
         winsBy: [0, 0, 0, 0], reshuffles: 0,
       };
@@ -140,21 +148,18 @@
     get handCounts() { return this.hands.map((h) => h.length); }
 
     // AI用の視界(公開情報 + 自分の手札のみ)
+    // v6: 相手の手札の中身・ブロック構成は見えない。枚数と捨て札ログのみ
     viewFor(seat) {
-      const oppBlocks = this.hands.map((h) => {
-        const m = {};
-        for (const c of h) m[BLOCK_OF[c]] = (m[BLOCK_OF[c]] || 0) + 1;
-        return m;
-      });
       return {
         seat,
         hand: [...this.hands[seat]],
         handCounts: this.handCounts,
-        oppBlocks,
         topic: this.topic,
         upcoming: this.upcoming,
         deckCount: this.deck.length,
         discard: [...this.discard],
+        discardLog: this.discardLog.map((e) => ({ ...e })),
+        reversed: this.reversed,
         rng: this.rng,
         cfg: this.cfg,
       };
@@ -165,6 +170,19 @@
       if (a.type === "play") {
         if (!hand.includes(a.card)) {
           throw new InvariantError(`手札にないカード: P${seat + 1} ${a.card}`);
+        }
+        return;
+      }
+      if (a.type === "reversal") {
+        if (!hand.includes(a.lone) || BLOCK_OF[a.lone] !== "L") {
+          throw new InvariantError(`反転に使えないカード: P${seat + 1} ${a.lone}`);
+        }
+        if (a.card != null) {
+          if (!hand.includes(a.card) || a.card === a.lone) {
+            throw new InvariantError(`反転の同時出しが不正: P${seat + 1} ${a.card}`);
+          }
+        } else if (hand.length > 1) {
+          throw new InvariantError(`反転時は勝負カードの同時出しが必要: P${seat + 1}`);
         }
         return;
       }
@@ -217,58 +235,72 @@
         if (drawn) this.hands[s].push(drawn);
         this.record.melds++;
         this.record.meldCards += a.cards.length;
+        for (const c of a.cards) this.discardLog.push({ round: this.round, seat: s, card: c, via: "meld" });
         events.push({ t: "meld", seat: s, block: a.block, size: a.cards.length, drew: !!drawn });
         this._check(`R${this.round} P${s + 1}メルド後`);
       }
 
-      // 2) 一匹狼 → 判定反転(本人は勝負に参加せず-1)
-      const played = [];
-      actions.forEach((a, s) => { if (a.type === "play") played.push({ seat: s, card: a.card }); });
-      const lones = played.filter((p) => BLOCK_OF[p.card] === "L");
-      const reversed_ = cfg.loneReversal && lones.length > 0;
-      if (reversed_) {
+      // 2) 反転宣言(座席順): 一匹狼を捨てて(-1)判定反転をトグル。
+      //    同時に出した勝負カードは通常の順位勝負に参加する
+      for (let s = 0; s < cfg.players; s++) {
+        const a = actions[s];
+        if (a.type !== "reversal") continue;
+        this.hands[s].splice(this.hands[s].indexOf(a.lone), 1);
+        this.discard.push(a.lone);
+        this.discardLog.push({ round: this.round, seat: s, card: a.lone, via: "reversal" });
+        this.reversed = !this.reversed;
         this.record.reversals++;
-        for (const p of lones) {
-          this.hands[p.seat].splice(this.hands[p.seat].indexOf(p.card), 1);
-          this.discard.push(p.card);
-        }
-        events.push({ t: "reversal", by: lones.map((p) => ({ seat: p.seat, card: p.card })) });
+        events.push({ t: "reversal", seat: s, card: a.lone, nowReversed: this.reversed });
+        this._check(`R${this.round} P${s + 1}反転後`);
       }
-      const contenders = cfg.loneReversal
-        ? played.filter((p) => BLOCK_OF[p.card] !== "L")
-        : played;
+      const reversed_ = this.reversed;
 
-      // 3) 順位勝負
+      // 勝負参加カード: 通常出し(一匹狼の「ふつうに出す」を含む)+ 反転の同時出し
+      const contenders = [];
+      actions.forEach((a, s) => {
+        if (a.type === "play") contenders.push({ seat: s, card: a.card });
+        else if (a.type === "reversal" && a.card != null) contenders.push({ seat: s, card: a.card });
+      });
+
+      // 3) 順位勝負(1位が同率なら引き分け=無効試合)
       let winner = null;
       if (contenders.length > 0) {
         this.record.battles++;
         const ranked = contenders
           .map((p) => ({ ...p, rank: topic.rank(p.card) }))
           .sort((x, y) => (reversed_ ? y.rank - x.rank : x.rank - y.rank));
-        winner = ranked[0].seat;
 
-        // 手札から除去 → 敗者が先に補充 → その後で捨て札へ(自分の出した札は引き戻せない)
-        for (const p of contenders) {
-          this.hands[p.seat].splice(this.hands[p.seat].indexOf(p.card), 1);
-        }
-        const redrew = [];
-        if (cfg.losersRedraw) {
+        const tiedAtTop = ranked.length >= 2 && ranked[1].rank === ranked[0].rank;
+        if (tiedAtTop) {
+          // 無効試合: カードは手札に差し戻し。勝者なし・補充なし
+          this.record.voids++;
+          events.push({ t: "void", ranked, reversed: reversed_ });
+        } else {
+          winner = ranked[0].seat;
+          // 手札から除去 → 敗者が先に補充 → その後で捨て札へ(自分の出した札は引き戻せない)
           for (const p of contenders) {
-            if (p.seat !== winner) {
-              const d = this._draw(events);
-              if (d) { this.hands[p.seat].push(d); redrew.push(p.seat); }
+            this.hands[p.seat].splice(this.hands[p.seat].indexOf(p.card), 1);
+          }
+          const redrew = [];
+          if (cfg.losersRedraw) {
+            for (const p of contenders) {
+              if (p.seat !== winner) {
+                const d = this._draw(events);
+                if (d) { this.hands[p.seat].push(d); redrew.push(p.seat); }
+              }
             }
           }
-        }
-        for (const p of contenders) this.discard.push(p.card);
-
-        events.push({
-          t: "battle", ranked, winner, reversed: reversed_,
-          solo: contenders.length === 1, redrew,
-        });
-
-        if (cfg.winnerPush && this.hands[winner].length > 0) {
-          this.pendingPush = { seat: winner };
+          for (const p of contenders) {
+            this.discard.push(p.card);
+            this.discardLog.push({ round: this.round, seat: p.seat, card: p.card, via: "battle" });
+          }
+          events.push({
+            t: "battle", ranked, winner, reversed: reversed_,
+            solo: contenders.length === 1, redrew,
+          });
+          if (cfg.winnerPush && this.hands[winner].length > 0) {
+            this.pendingPush = { seat: winner };
+          }
         }
       } else {
         events.push({ t: "noBattle" });
@@ -313,8 +345,8 @@
         this.winner = empty[0]; // 同時なら座席順
         const a = this._lastActions && this._lastActions[this.winner];
         if (a && a.type === "meld") this.winType = "meld";
-        else if (a && a.type === "play" && BLOCK_OF[a.card] === "L") this.winType = "lone";
         else if (this._lastPusher === this.winner) this.winType = "push"; // 最後の1枚を押し付けて上がり
+        else if (a && a.type === "reversal" && this._lastWinner !== this.winner) this.winType = "lone"; // 反転宣言だけで0枚に
         else this.winType = "battle"; // 最後の1枚を出して1位(押し付ける手札なし)
         this.record.winsBy[this.winner]++;
         return { over: true, winner: this.winner, winType: this.winType };
